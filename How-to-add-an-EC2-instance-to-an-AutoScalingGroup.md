@@ -180,8 +180,105 @@ Navigate to EC2 console >> Auto Scaling >> Auto Scaling Groups >> Create Auto Sc
 
 ![image](https://github.com/anoop00m/jugulinux/assets/108973116/fd6a37f4-df93-404e-9ac8-cf28da6716bd)
 
+Enter Auto Scaling group name as "WebApp-asg"
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/d9ac60e2-28fb-48b2-8070-32041aa508d5)
 
 
+Click on "Launch template"
+
+Under Launch template, Select "Web-App-lc"
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/055deedb-6ed4-441b-8c56-c72edde954d7)
+
+Click on Next
+
+Choose instance launch options
+
+Select Default VPC
+Availability Zones and subnets >> Select the AZs in which instances can be created by the AutoScalingGroup
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/a295b9c1-d8af-419d-a9b7-b5b8f21696f3)
+
+Load Balancing
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/0eec1e2a-1997-41c0-956d-b931953afa40)
 
 
+Health checks
 
+EC2 health checks - Always Enabled
+
+Health check grace period - 120Sec - The instance that is created during the instance creation and initialization would be delayed for EC2 health check
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/fe7a0fcd-8a6b-4832-aaac-4362f4aefc38)
+
+
+Group size 
+
+Configure group size and scaling policies - optional
+
+Desired capacity - 0 Minimum capacity - 0 Maximum capacity - 1
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/2fc3124f-5e07-4826-b2bf-46ff615842ff)
+
+Add Tags - Tags has to be added so that instances that are created by AutoScalingGroup
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/d49a2b3c-2be2-47af-806a-3711f30b33ae)
+
+Under Review page, click "Create auto scaling group"
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/d2b8c5fe-6181-4c36-af1a-62557cd3d5b5)
+
+
+**Step 5 : Attach instance "Web-App-server" to AutoScalingGroup "Web-App-asg'**
+
+To attach an existing instance to the AutoScalingGroup, Navigate to EC2 console
+
+Select the instance to be added >> Actions >> Instance settings >> Attach to AutoScalingGroup
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/b88e4d26-1d24-48ed-85a0-d93b88f40f52)
+
+AutoScaling Group >> Select the "Web-App-asg" from the drop down
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/a50c30d7-c1c4-404e-ac39-66999bb4aeb2)
+
+
+Navigate to EC2 console >> AutoScaling Groups >> Click on the "Web-App-asg"
+
+Under Activity History, you can see the activity of EC2 instance that is attached to AutoScalingGroup
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/33d431aa-a5fd-438a-931d-a542ee8467c1)
+
+
+Under "Instance Management", you can see the instance that is attached to AutoScalingGroup
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/e7a00d17-e9f5-47b3-8e44-9727fedbdea4)
+
+
+**Step 6 : Terminate instance from EC2 console**
+
+
+Now, creating a disaster by terminating the instance that we attached to the AutoScalingGroup. AutoScalingGroup would create a new instance from the AMI mentioned in the launch configuration.
+
+Navigate to EC2 console >> Instances >> Select the instance >> Instance state >> Terminate Instance
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/225f6589-0cce-4908-bae3-d16fb878c075)
+
+Click on Terminate on the confirmation page
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/68e49830-cdba-4164-8e02-0527522c575b)
+
+
+**Step 7 : Understanding how AutoScalingGroup creates the same instance with the AMI provided**
+
+Instance is getting terminated and a new instance is getting created by the AutoScalingGroup.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/10f7322d-ec8b-44ee-9f2a-5bfe20ca5d65)
+
+Now refreshing the activity section of AutoScalingGroup, we can see 2 new activities are logged, one is about previous instance termination and one is about new instance creation.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/80d5b61f-5aca-4d44-8e18-016c5d63e129)
+
+
+Hope this blog find you helpful. Thank you !
