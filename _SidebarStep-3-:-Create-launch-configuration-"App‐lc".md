@@ -1,1 +1,0 @@
-[Step 3 : Create launch configuration "App-lc"](https://github.com/anoop00m/jugulinux/wiki/How-to-add-an-EC2-instance-to-an-AutoScalingGroup#2-create-an-ec2-instance-app-server)
