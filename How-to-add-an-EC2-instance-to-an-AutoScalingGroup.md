@@ -1,16 +1,16 @@
 This article explains how to add an EC2 instance to an AutoScalingGroup and explains how AutoScalingGroup automatically creates new instance when the running instance is down/terminated by any cause
 
-* Step 1 : Create an EC2 instance "App-server"
-* Step 2 : Create AMI of the instance "App-server-image"
-* Step 3 : Create launch configuration "App-lc"
-* Step 4 : Create AutoScalingGroup "App-asg'
-* Step 5 : Attach instance "shopping-app" to AutoScalingGroup "App-asg'
+* Step 1 : Create an EC2 instance "WebApp-server"
+* Step 2 : Create AMI of the instance "WebApp-server-image"
+* Step 3 : Create launch configuration "WebApp-lc"
+* Step 4 : Create AutoScalingGroup "WebApp-asg'
+* Step 5 : Attach instance "shopping-app" to AutoScalingGroup "WebApp-asg'
 * Step 6 : Terminate instance from EC2 console
 * Step 7 : Understanding how AutoScalingGroup creates the same instance with the AMI provided
 
-[Step 1 : Create an EC2 instance "App-server"](https://github.com/anoop00m/jugulinux/wiki/How-to-add-an-EC2-instance-to-an-AutoScalingGroup)
+[Step 1 : Create an EC2 instance "WebApp-server"](https://github.com/anoop00m/jugulinux/wiki/How-to-add-an-EC2-instance-to-an-AutoScalingGroup)
 
-)**1. Create a Security group : SG is instance level firewall to allow only selected ports to enter into the instance**
+**1. Create a Security group : SG is instance level firewall to allow only selected ports to enter into the instance**
 
 EC2 console >> Security Group under "Network/Security" >> Click on Create Security Group
 
@@ -100,7 +100,87 @@ Click on Launch Instance
 The instance "WebApp-server" would be created and in running status
 
 
-[Step 3 : Create launch configuration "App-lc"](https://github.com/anoop00m/jugulinux/wiki/How-to-add-an-EC2-instance-to-an-AutoScalingGroup#2-create-an-ec2-instance-app-server)
+[Step 3 : Create launch configuration "WebApp-lc"](https://github.com/anoop00m/jugulinux/wiki/How-to-add-an-EC2-instance-to-an-AutoScalingGroup#2-create-an-ec2-instance-app-server)
+
+Go to the EC2 console >> Instances
+
+Select the Instance of which you want to create the Image
+
+Click on Actions >> Image and Templates >> Create Image
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/90d22971-1fb0-44a3-bd65-d7291d5dbd17)
+
+Enter the Image name "WebApp-server-image"
+
+Enter the description "WebApp-server-image"
+
+No reboot "Enable" - Keep it disabled as it (recommended) If you do not want to instance to rebooted while taking the image, enable the checkbox
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/70a3a34f-4b8e-45ce-9127-0f5a9baef365)
+
+Leave the default Tag option
+
+Click "Create Image"
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/141dfe7f-9ce5-47e1-8ccb-48c356310623)
+
+AMI's can be seen from the Images >> AMIs option in the EC2 console
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/a6872004-5d22-44c2-8f4c-d033ced902c6)
+
+
+[Step 3: Create launch configuration "WebApp-lc"](https://github.com/anoop00m/jugulinux/wiki/How-to-add-an-EC2-instance-to-an-AutoScalingGroup#step-3-create-launch-configuration-app-lc)
+
+Creation of AutoScalingGroup requires a launch configuration as it contains the template of the EC2 instance specification which the AutoScalingGroup is going to create
+
+Launch Configuration is immutable, hence it is not modifiable
+
+To create launch configuration,
+
+Click on launch template option under Instances
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/e53a7aab-3fda-425f-9dda-f7c47797cdfa)
+
+Enter the Launch template name as "Webapp-lc"
+
+Template version description name as "Webapp-lc"
+
+Select the AMI that we created in the name of "App-server-image"
+
+Select the Instance Type as t2.micro
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/a224f150-fb18-4f6d-abb6-4baf9718b5aa)
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/233a9171-65f1-4d87-8ac7-d25fd94b8b00)
+
+In the Network settings 
+
+Subnet - ap-south-1a
+Firewall (security groups) - Select existing security group 
+Common security groups - Freedom
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/fe446396-cbb7-4f21-9ee3-47ee41306c14)
+
+**Storage (volumes) **
+
+Volume of the AMI which is attached in the Launch configuration is implicitly attached so that every instance that are created by the AutoScalingGroup would have the same data
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/30c33266-76fb-4426-b474-4131066b94a4)
+
+
+Click "Create launch configuration"
+
+Launch configuration is created successfully
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/9dfd7361-2440-4107-bf84-11ceee95222c)
+
+
+**Step 4 : Create AutoScalingGroup "WebApp-asg'**
+
+Navigate to EC2 console >> Auto Scaling >> Auto Scaling Groups >> Create Auto Scaling Group
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/fd6a37f4-df93-404e-9ac8-cf28da6716bd)
+
+
 
 
 
