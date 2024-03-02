@@ -8,9 +8,9 @@ This article explains how to add an EC2 instance to an AutoScalingGroup and expl
 * Step 6 : Terminate instance from EC2 console
 * Step 7 : Understanding how AutoScalingGroup creates the same instance with the AMI provided
 
-[Step 1 : Create an EC2 instance "App-server"](https://github.com/anoop00m/jugulinux/wiki/_new)
+[Step 1 : Create an EC2 instance "App-server"](https://github.com/anoop00m/jugulinux/wiki/How-to-add-an-EC2-instance-to-an-AutoScalingGroup)
 
-**1. Create a Security group : SG is instance level firewall to allow only selected ports to enter into the instance**
+)**1. Create a Security group : SG is instance level firewall to allow only selected ports to enter into the instance**
 
 EC2 console >> Security Group under "Network/Security" >> Click on Create Security Group
 
@@ -32,6 +32,8 @@ Add another rule Type : HTTPS, Source : Anywhere IPv4 (Other options automatical
 Under Outbound Rule > All the traffic which goes out of the instance to anywhere (0.0.0.0/0) are allowed
 
 Click on Create Security Group
+
+[2. Create an EC2 instance "App-server"](How-to-add-an-EC2-instance-to-an-AutoScalingGroup#2-create-an-ec2-instance-app-server)
 
 
 
