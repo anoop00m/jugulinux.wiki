@@ -306,4 +306,8 @@ Another listener for HTTP(80) is added to ensure the requests that comes with HT
 
 ![image](https://github.com/anoop00m/jugulinux/assets/108973116/31602e8c-5df2-472c-8b77-a7721a4db10a)
 
+# Step 6 : Forwarding traffic to target group 1 (app-version1-tg) using ALB rules
+
+**EC2 >> Load Balancer >> Select the load balancer "app-alb" >> Under Listeners tab >> Select the Listener "HTTPS:443" >> Actions >> Edit rules**
+
 
