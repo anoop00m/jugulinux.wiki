@@ -208,4 +208,34 @@ Health checks : The associated load balancer periodically sends requests, per th
 **Health check protocol** : HTTP **Health check path** : /index.php
 
 
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/d20bfc20-823d-4833-bde4-4ba7dbb7c523)
 
+
+Advanced health check settings
+
+**Healthy threshold** : 2 (It is the number of consecutive health checks successes required before considering an unhealthy target healthy)
+
+**Unhealthy threshold** : 2 (It is the number of consecutive health check failures required before considering a target unhealthy)
+
+**Timeout** : 5 seconds (It is the amount of time, in seconds, during which no response means a failed health check)
+
+**Interval** : 30 seconds (It is the approximate amount of time between health checks of an individual target)
+
+**Success codes** : 200
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/b8134cc5-4507-4152-a4fd-4eb804dadca0)
+
+
+**Register targets** : Do not select any specific instance as targets. Why registering instances as targets is not recommended here is, we will be attaching asg to target group. If we select and register a particular instance from the list shown in the pic, when that particular instance is down ASG will create new instance following the health check failed situation. But the new instance which is replaced by the ASG would need to be manually registered to the target group. Hence, we will attach auto scaling group to target group so that the instances created by the ASG would automatically attached as targets for the load balancer.
+
+Click on Create Target Group. A Target Group with name "app-version1-tg" will be created.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/bab1f809-637a-4a03-944f-52b04a177de3)
+
+We can see the Target Group with name "app-version1-tg" is created with no registered targets. In the next section, we will register the targets which are created by the auto scaling group indirectly by attaching the auto scaling group to target group
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/5249dd69-9813-46a6-a03d-f39aa6485e33)
+
+# Step 4 : Attach Auto Scaling Group to Target Group
+
+EC2 management console >> Auto scaling Group >> Select the Auto scaling Group "app-version1-asg" >> Edit
