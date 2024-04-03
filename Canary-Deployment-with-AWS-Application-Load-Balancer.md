@@ -52,3 +52,39 @@ _**Auto scaling group**_ is used to automatically provision new instances so as 
 _**Launch configuration**_ is a template contains the configuration and specification of an instance which Auto scaling group use to provision new instances
 
 Let's first look at the deployment of version1 of the App under an Application Load balancer
+
+
+# Step 1 : Create Launch configuration (app-version1-lc)
+
+**EC2 >> Auto Scaling groups >> Create Auto Scaling group >> switch to launch configuration >> Create a new launch configuration**
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/86b5d6b9-36fe-40c3-8157-963bbe694797)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/c080d945-25a5-45a3-bc46-0a5a449b42a7)
+
+Launch configuration Name : app-version1-lc
+
+AMI : ami-0xxxxxxx (You can get Amazon Linux ID from EC2 Instance Launch Panel)
+
+Instance type : t2.micro
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/e8d5ccbd-91f3-4b33-8b1b-8747776a07f5)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/4fd94332-d13f-4025-b258-18e4143fed71)
+
+Advanced configuration >> Advanced details >> Userdata : Enter the set of commands that has to be executed automatically after the instance is provisioned
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/b19a6650-3e29-429c-8192-7e4b9a2d065c)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/5a315649-a26f-433f-9dbd-657c040a938f)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/9f0472e0-d72b-4e3e-a258-90580253b523)
+
+Storage(volumes) : By default, 8GB Root volume is attached for t2.micro class
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/bbd1ff11-c6f1-41ba-bee9-3259054a7a46)
+
+
+
+
+
