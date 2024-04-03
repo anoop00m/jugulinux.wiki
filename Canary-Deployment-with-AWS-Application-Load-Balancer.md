@@ -41,7 +41,7 @@ Rolling out App's New version. Application with new features has to be deployed 
 
 `Enabling group level stickiness`
 
-**[Glossary](https://github.com/anoop00m/jugulinux/wiki/_new)**
+**Glossary**
 
 _**Application Load balancer**_ is used to route the requests to a specific target group(servers) based on the rules defined in it
 
