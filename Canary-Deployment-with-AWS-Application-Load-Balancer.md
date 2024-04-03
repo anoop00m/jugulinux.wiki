@@ -125,3 +125,87 @@ Select the **default VPC**
 
 ![image](https://github.com/anoop00m/jugulinux/assets/108973116/d2a58923-c334-4c33-a276-a393844559fd)
 
+
+Configure advanced options
+
+**Load balancing** >> No load balancer
+
+**Health check grace period** - 120 Sec
+
+Click **next**
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/60a2ed8b-86ca-4c2d-8811-1192e70fea71)
+
+Configure group size and scaling policies
+
+**Min, Max, Desired capacity - 2 **
+
+**Scaling policies**
+
+Dynamic scaling policy - dynamically resize your Auto Scaling group to meet changes in demand
+
+As of now, choosing **None** to use static scaling policy
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/6a90ef97-6304-455f-8a61-aa3ea524ab18)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/e1d52146-4d9b-4136-aeee-6441f433f704)
+
+Add notifications
+
+Click next
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/068aa957-f6cf-4580-885e-a74883039896)
+
+
+Add tags
+
+Enter the name and value as tags to add to the new instances that the AutoScalingGroup creates so that we can understand the instances which are created by the AutoScalingGroup
+
+**Key : Name, Value : version1**
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/8406910d-284c-4cd6-9bc5-fa6f4f321c03)
+
+Review
+
+In this page, we can review the Auto scaling group configuration and if any section need to be modified, click on edit option on the same section to make changes
+
+Click on **Create Auto Scaling Group**
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/a744b236-3f06-46c6-8ac6-143ff1736dd4)
+
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/2bc8825e-369b-4aa4-8117-2f5a8ee4af81)
+
+
+The **AutoScalingGroup** is created.
+
+**Details** section explains the capacity details of AutoScalingGroup
+
+**Instance management** section shows the instances that are managed by the AutoScalingGroup
+
+
+# Step 3 : Create Target group (app-version1-tg)
+
+A Target group tells a load balancer where to direct traffic to : EC2 instances, fixed IP addresses; or AWS Lambda functions, amongst others.
+
+EC2 management console >> Click on Target Group under Load Balancing >> Click on **Create Target Group**
+
+Choose a target type : **Instances**
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/96d4b6c3-0b33-47cd-b06e-930a5dcf8234)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/27001522-b154-4b11-b1d7-01e5b7f45d4f)
+
+**Target group name :** app-version1-tg
+
+**Protocol :** HTTP **Port** : By default, a load balancer routes requests to its targets using the protocol and port number that you specified when you created the target group. Instance Port : 80
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/503c6279-9c5d-4119-926f-45da92643653)
+
+
+Health checks : The associated load balancer periodically sends requests, per the settings provided, to the registered targets to test their status
+
+**Health check protocol** : HTTP **Health check path** : /index.php
+
+
+
