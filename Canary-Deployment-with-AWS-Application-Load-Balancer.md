@@ -239,3 +239,71 @@ We can see the Target Group with name "app-version1-tg" is created with no regis
 # Step 4 : Attach Auto Scaling Group to Target Group
 
 EC2 management console >> Auto scaling Group >> Select the Auto scaling Group "app-version1-asg" >> Edit
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/7045e955-a158-47b1-8a89-1f5ca4536949)
+
+Under **Load balancing** option, select "Application, Network or Gateway Load Balancer target groups" and select the Target group we created "app-version1-tg" and click on update.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/1c8ea323-c019-4e95-b9b5-4162e67ace4c)
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/7f9acd68-293d-4ae0-b693-811b787459f3)
+
+Now the Instances created by the Auto scaling Group are added to the Target Group.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/14d73a27-9234-4901-81f5-6c025f2714c3)
+
+# Step 5 : Create Application Load balancer (app-alb)
+
+In the EC2 management console, Click on Load Balancer >> Create Load Balancer >> Application Load Balancer >> Create
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/c25104b7-dfce-4225-b258-e83e4222826f)
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/cce0e84f-71c0-4b80-ba56-b9e0cd2ecb52)
+
+**Load balancer name** : app-alb
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/52388d1a-38d5-41cd-a2da-86f72bab09e6)
+
+**Network mapping **: Select at least two Availability Zones and one subnet per zone. The load balancer routes traffic to targets in these Availability Zones only.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/40a00f99-39a9-4da6-89e3-f0eed57dee98)
+
+**Security Group** : Select an existing security group : freedom
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/ef8ecaf5-8f66-47ee-8619-797138e02710)
+
+
+**Listeners and routing :**
+
+Application load balancer endpoint would listen only on this particular listener protocol and port number only. Application load balancer wont support any other protocol and port other than what is defined as listener.
+
+If a request comes with https protocol for 443 port, the default Action we select as Forward to the Target Group we created app-version1-tg which means HTTP requests that comes to the load balancer, would be forwarded to the underlying target group.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/0ede2146-64c3-4111-916e-5d3f08455047)
+
+
+Using **AWS Certificate Manager (ACM)** we can provision and manage SSL/TLS certificates for your AWS based websites and applications.
+
+Since ALB is configured to listen on HTTPS port only, We are loading the certificate created for chandika.tech domain from ACM. This certificate will automatically be added to the listener certificate list.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/43b07641-3a16-41e0-992a-b525c005d22a)
+
+Now Click on **Create Load Balancer.**
+
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/9c73c310-7714-402b-a46b-fac1e58787b9)
+
+
+**Step 5(1) : Add HTTP listener to redirect to HTTPS**
+
+Another listener for HTTP(80) is added to ensure the requests that comes with HTTP protocol are also served properly.
+
+**EC2 >> Load Balancer >> Select the load balancer "app-alb" >> Under Listeners tab >> Add Listener**
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/dacdf589-344e-44ab-8238-20ed54f578a6)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/082c7a6b-6c8c-4c34-b6f4-960cea7d3bc3)
+
+**Protocol** : HTTP **Port** : 80 **Default action** : Redirect to HTTPS : 443 Click on Add
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/31602e8c-5df2-472c-8b77-a7721a4db10a)
+
+
