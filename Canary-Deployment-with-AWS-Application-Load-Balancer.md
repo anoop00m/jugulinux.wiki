@@ -80,11 +80,48 @@ Advanced configuration >> Advanced details >> Userdata : Enter the set of comman
 
 ![image](https://github.com/anoop00m/jugulinux/assets/108973116/9f0472e0-d72b-4e3e-a258-90580253b523)
 
-Storage(volumes) : By default, 8GB Root volume is attached for t2.micro class
+**Storage(volumes) :** By default, 8GB Root volume is attached for t2.micro class
 
 ![image](https://github.com/anoop00m/jugulinux/assets/108973116/bbd1ff11-c6f1-41ba-bee9-3259054a7a46)
 
 
+**Security groups** : Select from existing security groups. If you don't have any existing security groups, you can create a new one using "create a new security group"
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/0eff7929-35f0-4da4-ab9a-dd2881b37de9)
 
 
+**Key pair** >> choose an existing key pair
+
+Existing key pair >> Select the keypair which you have already created and having the private key of the same in your local
+
+Enable "I acknowledge that I have access to the selected private key file (devops.pem), and that without this file, I won't be able to log into my instance."
+
+Click on **Create launch configuration**
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/7b8fc317-c20d-459a-8d02-4c4ba045882d)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/51651386-3a2f-45e0-95e5-c16dc3d54601)
+
+Note : Launch configuration is deprecated now, hence AWS suggest to use Launch template instead.
+
+
+# Step 2 : Create Auto Scaling Group (app-version1-asg)
+  
+To create AutoScalingGroup,
+
+In the EC2 console, click on **EC2 >> Auto Scaling groups >> Create Auto Scaling group**
+
+**Name :** app-version1-asg
+
+Click on **Switch to Launch configuration**
+
+Select the **launch configuration** in the drop down as "app-version1-lc" >> click Next
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/8dd28bbd-5b0d-4f97-833c-ad3408995fe3)
+
+Select the **default VPC**
+
+**Availability Zones and subnets :** Select the subnets in which ASG can create the instances
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/d2a58923-c334-4c33-a276-a393844559fd)
 
