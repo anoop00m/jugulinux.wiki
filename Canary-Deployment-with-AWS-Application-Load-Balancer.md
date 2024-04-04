@@ -308,6 +308,64 @@ Another listener for HTTP(80) is added to ensure the requests that comes with HT
 
 # Step 6 : Forwarding traffic to target group 1 (app-version1-tg) using ALB rules
 
-**EC2 >> Load Balancer >> Select the load balancer "app-alb" >> Under Listeners tab >> Select the Listener "HTTPS:443" >> Actions >> Edit rules**
+**EC2 >> Load Balancer >> Select the load balancer "app-alb" >> Under Listeners tab >> Select the Listener "HTTPS:443" >> Actions >> Add rules**
 
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/52e70cae-3130-481c-97b7-3229fd3684f3)
+
+Click on Add rules icon to add rules to edit existing rules
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/55a2d085-ca33-4dab-aed3-88664c4d5f47)
+
+Add condition >> Select "Host header" >> Host header : shopping.jugulinux.site
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/472361b7-fe50-4ed7-b239-c7dd4da4c462)
+
+Click Next >> Select "Forward to target groups" >> Select target group "app-Version1-tg" >> click Next
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/4053758a-7a19-4835-9d16-15d237e5811a)
+
+Set **Priority** as 1 >> create
+
+The requests come with shopping.jugulinux.site host header would be subjected to the first rule which forwards the request to the target group containing the version1 instances.
+
+All other requests (not containing shopping.jugulinux.site host header) would be subjected to the "default action" rule(second rule in the pic). By default, it is also set to redirect to app-version1-tg. We will edit it to return fixed responses as "Site not found".
+
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/cccca8e0-dbb5-4bc5-8301-52c396c8226d)
+
+
+IF (all match) : Requests otherwise not routed Forward To : delete the current rule
+
+Click on Add action >> Return Fixed Response
+
+Response code : 503 Content-Type : text/html Response body :
+
+Site Not Found
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/5c8d68b0-d1b7-4960-a47a-7bc595e4d7e2)
+
+Click Save changes
+
+Default rule was successfully updated.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/01f5ff2b-e2a4-4e70-883d-45ada8a3463f)
+
+
+# Step 7 : Pointing my domain "shopping.jugulinux.site" to ALB endpoint in route 53
+
+Navigate to **Route 53 Dashboard** >> Click on **Hosted Zone**
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/e58c543e-49c2-4dea-b093-6071e22247a2)
+
+Click on the Domain's zone (jugulinux.site) Click on Create record
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/3b6565b0-7a4d-42c8-ab3b-2fbed0f36603)
+
+
+Record name : shopping Enable : Alias Route traffic to : Alias to Application and Classic Load Balancer Choose Region : Asia Pacific Mumbai [ap-south-1] Choose Load Balancer : dualstack.Shopping-app-xxxxx.ap-south-1.elb.amazonaws.com Click on Create.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/9b2b1604-52b4-447e-bb31-143011ff00e8)
+
+
+Calling https://shopping.jugulinux.site/ is working fine
 
