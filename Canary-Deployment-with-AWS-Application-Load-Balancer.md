@@ -580,6 +580,16 @@ All other requests having host header other than shopping.chandika.tech are serv
 ![image](https://github.com/anoop00m/jugulinux/assets/108973116/86e99027-ac40-46bd-902a-e593852b4562)
 
 
+# Step 13 : Enabling group level stickiness
+
+To ensure that sticky sessions are honored, enable target group stickiness for the rule. When the load balancer first routes a request to a weighted target group, it generates a cookie named AWSALBTG that encodes information about the selected target group, encrypts the cookie, and includes the cookie in the response to the client. The client should include the cookie that it receives in subsequent requests to the load balancer. When the load balancer receives a request that matches a rule with target group stickiness enabled and contains the cookie, the request is routed to the target group specified in the cookie.
+
+Some applications use session cookies in order to remember a specific user's session info. In such cases, the server which served the first request would need to serve the subsequent request for better user experience. We can leverage the use of group level stickiness to serve the same user(session) by the same target group for a fixed period of time which we mention in the group level stickiness.
+
+**EC2 console >> Load Balancers >> Click on app-alb**
+
+Under **Listener tab >> Choose HTTPS:443 listener >> Actions >> Manage rules**
+
 
 
 
