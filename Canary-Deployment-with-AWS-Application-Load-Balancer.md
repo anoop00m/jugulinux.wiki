@@ -412,3 +412,174 @@ Click on Create launch configuration
 ![image](https://github.com/anoop00m/jugulinux/assets/108973116/ef899a66-68a4-481e-b066-6287ad1fd036)
 
 
+We can see 2 launch configurations, One is for version1 and another is for version2.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/b942b1f1-b6c1-44d7-852b-b29da4504efa)
+
+# Step 9 : Create Auto Scaling Group (app-version2-asg)
+
+To create AutoScalingGroup,
+
+**EC2 >> Auto Scaling groups >> Create Auto Scaling group**
+
+**Name** : app-version2-asg
+
+Click on Switch to **Launch configuration**
+
+Select the **launch configuration** in the drop down as "app-version2-lc" >> click Next
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/5973d879-e2fa-45a6-b935-802d7006eb2d)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/9f72fd10-e6f0-4331-bc67-346c388de6f4)
+
+
+Choose instance launch options >> Select the **default VPC**
+
+**Availability Zones and subnets** : Select the subnets in which ASG provision the instances
+
+**Configure advanced options >> Load balancing >> No load balancer**
+
+**Health check grace period **: 120 Sec
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/dea7876f-952d-4f68-9791-9d06f694cb10)
+
+Configure group size and scaling policies
+
+**Min, Max, Desired capacity - 2**
+
+**Scaling policies**
+
+Dynamic scaling policy - dynamically resize your Auto Scaling group to meet changes in demand
+
+As of now, choosing **None** to use static scaling policy
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/542796d9-de95-4ca6-b09a-1715ca7fa379)
+
+
+**Add tags**
+
+Enter the name and value as tags to add to the new instances that the Auto Scaling Group creates so that we can understand the instances which are created by the Auto Scaling Group
+
+**Key : Name, Value : version2**
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/ecb74604-0fed-41cf-b0a6-b5c21408c8a2)
+
+Review
+
+In this page, we can review the AutoscalingGroup configuration and if any section need to be modified, click on edit option on the same section to make changes
+
+Click on "Create Auto Scaling Group"
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/41fc5c0b-8314-4096-819d-3928a6350a5f)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/2cae2dcb-d035-4f47-84cb-6eb83b4c65c3)
+
+Now we can see the AutoScalingGroup is created.
+
+**Details** section explains the capacity details of AutoScalingGroup
+
+**Instance management** section shows the instances that are managed by the Auto Scaling Group
+
+# Step 10 : Create Target group (app-version2-tg)
+
+A Target group tells a load balancer where to direct traffic to : EC2 instances, fixed IP addresses; or AWS Lambda functions, amongst others.
+
+**In the EC2 management console >> Click on Target Group under Load Balancing >> Click on Create Target Group**
+
+**Target type **: Instances
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/9270f5b9-b3d5-43f8-a809-8501e22effda)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/f0aad247-9cd0-4e86-92bb-0e85b2576c75)
+
+**Target group name** : app-version2-tg **Protocol** : HTTP **Port** : By default, a load balancer routes requests to its targets using the protocol and port number that you specified when you created the target group. Instance Port : 80
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/4c6068cf-8aa2-4449-8a2d-e3cd46dc68ba)
+
+Health checks : The associated load balancer periodically sends requests, per the settings provided, to the registered targets to test their status
+
+**Health check protocol **: HTTP **Health check path** : /index.php
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/8662bfba-f49a-4bdc-8426-738df4bdc0d9)
+
+**Advanced health check settings**
+
+**Healthy threshold** : 2 (It is the number of consecutive health checks successes required before considering an unhealthy target healthy)
+
+**Unhealthy threshold** : 2 (It is the number of consecutive health check failures required before considering a target unhealthy)
+
+**Timeout** : 5 seconds (It is the amount of time, in seconds, during which no response means a failed health check)
+
+**Interval** : 30 seconds (It is the approximate amount of time between health checks of an individual target)
+
+**Success codes** : 200
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/26d6eae2-02b6-492c-a7ec-d479e1a1a146)
+
+**Register targets** : Do not select any specific instance as targets. Why registering instances as targets is not recommended is, when that particular instance is down ASG will create new instance following the health check failed situation. But the new instance which is replaced by the ASG would need to be manually registered to the target group. Hence, We will attach auto scaling group to target group so that the instances created by the ASG would automatically act as targets for the load balancer.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/28bb8a80-c662-4bed-b5be-33ea6b70a2e5)
+
+Click on Create Target Group. A Target Group with name "app-version2-tg" will be created. Select the target group "app-version2-tg" from the list, you can see **no targets** under "Registered targets"
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/955fab72-ef0f-4b9d-8f32-d6fcf79c0aa6)
+
+# Step 11 : Attach Auto Scaling Group to Target Group
+
+**EC2 management console >> Auto scaling Group >> Select the Auto scaling Group "app-version2-asg" >> Edit**
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/583ded81-7a8d-44b8-94d0-fdd5f4fda616)
+
+Under **Load balancing** option, select "Application, Network or Gateway Load Balancer target groups" and select the Target group we created "app-version2-tg" and click on update.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/dc5ab87a-e922-4b9c-bd69-adb57bbb6435)
+
+The instances of the auto scaling group are attached to the target group now.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/5c6d34b6-c14b-4e8a-9347-dcf5b9063d7e)
+
+# Step 12 : Forwarding % of traffic to version2 target group "app-version2-tg" using ALB rules
+
+**EC2 console >> Load Balancers >> Click on app-alb**
+
+Under **Listener tab >> Choose HTTPS:443 listener >> Actions >> Add rules**
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/9f3a480a-40ce-4f2f-8e55-d501da1ad5d7)
+
+Click Add Condition >> Host Header is shopping.jugulinux.site
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/abfab1b7-e52a-4a73-9ac9-d5192dcad76e)
+
+Select a second target group from the dropdown >> Choose app-version2-tg
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/f15daad8-84c7-40f8-b7b0-61f8d07162f8)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/f96f7fc1-38da-41f9-9f7b-12a781555ca6)
+
+Enter the **weightage** in the small box next to target group box app-version1-tg : 9 (90%) app-version2-tg : 1 (10%)
+
+This allows the ALB to forward 90% of the traffic to app-version1-tg target group and 10% of the traffic to app-version2-tg target group.
+
+For example, if you specify two target groups, each with a weight of 10, each target group receives half the requests. If you specify two target groups, one with a weight of 10 and the other with a weight of 20, the target group with a weight of 20 receives twice as many requests as the other target group.
+
+Click the **tick** to save the rule
+
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/c3d4d9e3-6033-4053-8376-5f4ee269259d)
+
+The website/application shopping.jugulinux.site is served mostly by app-version1-tg target group and few times by app-version2-tg target group as in the screenshot
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/a8c93a9d-2037-4512-9ffa-95ae1ab580d8)
+
+All other requests having host header other than shopping.chandika.tech are served with "Site Not Found" fixed response.
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/1485a375-6d0e-4bb9-aa10-62d6fce24099)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/c3949b97-b13e-4cca-9a47-4738687a4918)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/86e99027-ac40-46bd-902a-e593852b4562)
+
+
+
+
+
