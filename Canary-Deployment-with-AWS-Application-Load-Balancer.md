@@ -369,3 +369,46 @@ Record name : shopping Enable : Alias Route traffic to : Alias to Application an
 
 Calling https://shopping.jugulinux.site/ is working fine
 
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/7b33a0d8-75ca-4f8d-ac93-24060ef0f041)
+
+
+`Deploying App Version 2`
+
+# Step 8 : Create Launch configuration (app-version2-lc)
+
+**EC2 >> Auto Scaling groups >> Create Auto Scaling group**
+
+Click on **Create a Launch configuration**
+
+**Launch configuration Name** : app-version2-lc
+
+**AMI** : ami-0xxxxxxx (You can get Amazon Linux ID from EC2 Instance Launch Panel)
+
+**Instance type** : t2.micro
+
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/a049ea00-2ec1-4d6b-a769-0a28805ce39d)
+
+Advanced configuration >> Advanced details >> Userdata : Enter the set of commands that has to be executed automatically after the instance is provisioned
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/9dea37f6-dfba-43ce-94ae-2e3faf554195)
+
+**Storage(volumes) **: By default, 8GB Root volume is attached for t2.micro class
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/3f56e33e-712d-4f97-930c-fa7b00c7d977)
+
+**Security groups :** Select from existing security groups. If you don't have any existing security groups, you can create a new one using "create a new security group"
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/e69b95b5-194e-4200-8c6b-0e3f3a0c5b46)
+
+**Key pair** >> choose an existing key pair
+
+Existing key pair >> Select the keypair which you have already created and having the private key of the same in your local
+
+Enable "I acknowledge that I have access to the selected private key file (devops.pem), and that without this file, I won't be able to log into my instance."
+
+Click on Create launch configuration
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/ef899a66-68a4-481e-b066-6287ad1fd036)
+
+
