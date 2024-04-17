@@ -590,6 +590,31 @@ Some applications use session cookies in order to remember a specific user's ses
 
 Under **Listener tab >> Choose HTTPS:443 listener >> Actions >> Manage rules**
 
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/08ddf774-d144-493a-9899-221845ce794f)
+
+Checkmark on Newrule >> Dropdown "Action" >> Edit Rule
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/bdc0ab11-4b49-4191-9e7c-60fa9aa2e4b8)
+
+Click on Group-level stickiness >> check mark "Turn on group-level stickiness" 
+
+Enable up to 1 hours or any value as per your requirement.
+
+This will enable the target group to keep the user's session data for an hour.
+
+Click on the tick to save >> Next >> Save Changes
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/b3314007-dbfb-40fc-bce3-94d826a678f5)
+
+![image](https://github.com/anoop00m/jugulinux/assets/108973116/a57aa983-0cf7-4d6b-b03a-2a740184f48f)
+
+After monitoring the new version's performance, you can slowly increase the weightage to 50:50 for target group 1 (version1 application) and target group 2 (version2 application). Then, increase the weightage to 90:10 so 90% of the traffic would be forwarded to version 2 instances and 10% traffic would be forwarded to version 1 instances. If application is flawless, bug free, performance of the application is satisfied and peak traffic to the version 2 application is handled properly by the target group, we can change the weightage 100% for target group 2 completely. So that all the users will make use of the new version release.
+
+For a cost effective solution, reduce the auto scaling group version1's (app-version1-asg) capacity to 0. When there is a revert needed to version 1, we can increase the capacity to the need so the auto scaling group 1(app-version1-asg) will launch new instances from the launch configuration 1(app-version1-lc).
+
+In this blog, we learned about how to deploy application's new versions without downtime, without affecting the performance ensuring user satisfaction.
+
+Thank you. Hope the post is useful ! See you again !!
 
 
 
