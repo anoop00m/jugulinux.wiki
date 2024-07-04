@@ -13,12 +13,14 @@ The client should schedule to replace the disk immediately as the primary disk h
 1. Here the primary disk size 120 GB and we took 256 GB SSD drive because when we perform dd clone it might require more space than 120 GB. Otherwise you might encountered below error:
 
 ===
+
 **root@server [~]# dd if=/dev/sda | pv | dd of=/dev/sdc bs=1M conv=noerror,sync**
 **dd: error writing ‘/dev/sdc’: No space left on device                                       <=>                                                               ]**
  **7.9GiB 0:12:05 [11.2MiB/s] [                                                                 <=>                                                             ]**
 **41+114433 records in**
 **114473+0 records out**
 **120034123776 bytes (120 GB) copied, 739.669 s, 162 MB/s**
+
 ===
 
 2. We need to place the new drive in slot 3 because slot 1 booked by primary drive and slot 2 booked by 1 TB drive. ( Make sure to shutdown the server if you need insert the drive )
@@ -26,6 +28,7 @@ The client should schedule to replace the disk immediately as the primary disk h
 3. Once the server boot we can see the new drive list:
 
 ===
+
 **root@server [~]# lsblk**
 **NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT**
 **sda      8:0    0 119.2G  0 disk**
@@ -38,7 +41,9 @@ The client should schedule to replace the disk immediately as the primary disk h
 **├─sdb1   8:17   0 465.8G  0 part /backup**
 **└─sdb2   8:18   0     1M  0 part**
 **sdc      8:32   0 238.5G  0 disk**
+
 ===
+
 4. Now we can see the new drive labeled sdc is visible. And we need to clear the data/metadata is present in this drive:
 
 ===
@@ -53,6 +58,7 @@ The client should schedule to replace the disk immediately as the primary disk h
 ===
 
 5. After that please format the disk as posted below:
+
 ===
 
 **[root@server1 ~]# mkfs.ext4 /dev/sdc**
