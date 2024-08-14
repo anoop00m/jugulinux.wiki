@@ -66,3 +66,13 @@ For this example the DID is listed as 7,6,8,9
 smartctl -a -d megaraid,$DevID /dev/$Block
 ***
 
+
+6. Perform SMART Self Diagnostics Testing
+
+- Perform a short offline SMART test as part of the initial ticket creation and logging
+
+smartctl -t short $DEVICE
+
+- Perform an extended offline SMART test after the initial short offline SMART test completed
+
+smartctl -t long $DEVICE
