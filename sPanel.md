@@ -10,15 +10,15 @@ Licenses are shared three format Entry (upto 5 Accounts) , Pro ( Upto 30 Account
 
 1. Full Server Managed
 
-Entry Up to 5 Accounts - ₹ 1,666.74 + GST
-Pro Up to 30 Accounts - ₹ 2,084.47 + GST
-Agency Up to 100 Accounts - ₹ 3,337.68 + GST
+- Entry Up to 5 Accounts - ₹ 1,666.74 + GST
+- Pro Up to 30 Accounts - ₹ 2,084.47 + GST
+- Agency Up to 100 Accounts - ₹ 3,337.68 + GST
 
 2. Self Managed
 
-Entry Up to 5 Accounts - ₹ 831.28 + GST
-Pro Up to 30 Accounts - ₹ 1,249.01 + GST
-Agency Up to 100 Accounts - ₹ 1,666.59 + GST
+- Entry Up to 5 Accounts - ₹ 831.28 + GST
+- Pro Up to 30 Accounts - ₹ 1,249.01 + GST
+- Agency Up to 100 Accounts - ₹ 1,666.59 + GST
 
 - Once we reached $200 per monthly, they will provide us 20% discounted price for Full Server Managed.
 
@@ -26,11 +26,11 @@ Agency Up to 100 Accounts - ₹ 1,666.59 + GST
 
 **cPanel price:**
 
-cPanel/WHM -SOLO -Single cPanel Account ₹ 1,400.00 + GST
-cPanel/WHM- 5 cPanel Accounts ₹ 2,150.00 + GST
-cPanel/WHM- 30 cPanel Accounts ₹ 3,200.00 + GST
-cPanel/WHM- cPanel Premier Cloud/Metal License - Up to 100 cPanel Accounts ₹ 4,800.00 + GST
-cPanel/WHM- cPanel Solo Metal - Single cPanel Account ₹ 2,900.00 + GST
+- cPanel/WHM -SOLO -Single cPanel Account ₹ 1,400.00 + GST
+- cPanel/WHM- 5 cPanel Accounts ₹ 2,150.00 + GST
+- cPanel/WHM- 30 cPanel Accounts ₹ 3,200.00 + GST
+- cPanel/WHM- cPanel Premier Cloud/Metal License - Up to 100 cPanel Accounts ₹ 4,800.00 + GST
+- cPanel/WHM- cPanel Solo Metal - Single cPanel Account ₹ 2,900.00 + GST
 
 
 **SPanel vs cPanel**
